@@ -1,0 +1,13 @@
+services:
+  astrbot:
+    image: ${ASTRBOT_IMAGE:-soulter/astrbot:latest}
+    container_name: astrbot-muri
+    restart: unless-stopped
+    ports:
+      - "${ASTRBOT_WEBUI_PORT:-6185}:6185"
+      - "${ONEBOT_PORT:-6199}:6199"
+    environment:
+      TZ: ${TZ:-Asia/Shanghai}
+    volumes:
+      - ./data/astrbot:/AstrBot/data
+
